@@ -12,109 +12,94 @@
         <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
         <style>
-            html, body {
-                background-color: #ffffff;
-                margin: 0;
-                padding: 0;
-                height: 100%;
-                width: 100%;
-            }
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        } 
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        } 
+        </style>
 
-            #map {
-                position: relative;
-                height: 100%;
-                width: 100%;
-            }
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
 
-            /* Title positioning inside the map */
-            #map-title {
-                position: absolute;
-                top: 20px;
-                left: 50%;
-                transform: translateX(-50%);
-                font-size: 24px;
-                font-weight: bold;
-                color: black;
-                z-index: 999;
-                cursor: pointer;
-            }
+        /* Title positioning inside the map */
+        #map-title {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            font-weight: bold;
+            color: black;
+            z-index: 999;
+            cursor: pointer;
+        }
 
-            /* Keterangan style - White background and black text */
-            #info-section {
-                position: absolute;
-                top: 70px;
-                left: 50%;
-                transform: translateX(-50%);
-                background-color: white;
-                color: black;
-                padding: 15px;
-                font-size: 16px;
-                display: none; /* Hidden by default */
-                z-index: 1000;
-                width: 80%;
-                text-align: center;
-                border-radius: 5px;
-                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            }
-
-            .ol-control > * {
-                background-color: #f8f8f8!important;
-                color: #444444!important;
-                border-radius: 0px;
-            }
-
-            .ol-control {
-                background-color: rgba(255,255,255,.4) !important;
-                padding: 2px !important;
-            }
-
-            /* Style for category with color box */
-            .category {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                margin-bottom: 10px;
-            }
-
-            .category span {
-                margin-left: 10px;
-                font-weight: bold;
-            }
-
-            .color-box {
-                width: 20px;
-                height: 20px;
-                margin-left: 10px;
-            }
+        /* Keterangan style - White background and black text */
+        #info-section {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            color: black;
+            padding: 15px;
+            font-size: 16px;
+            display: none; /* Hidden by default */
+            z-index: 1000;
+            width: 80%;
+            text-align: center;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
         </style>
         <title>Flood Mapping in Sumatera</title>
     </head>
     <body>
         <!-- Title inside the map -->
-        <div id="map-title" onclick="toggleInfo()">Flooding in Sumatera</div>
+        <div id="map-title" onclick="toggleInfo()">flooding_in_sumatera</div>
 
         <!-- Keterangan section (hidden initially) -->
         <div id="info-section">
-            <p>This project aims to map the flood impact across various provinces in Sumatera using GIS data in December 2025. Each province is categorized based on the level of impact, with four main categories:</p>
+            <p>This project aims to map the flood impact across various provinces in Sumatera using GIS data. Each province is categorized based on the level of impact, with four main categories:</p>
             
             <!-- Categories with color boxes -->
-            
             <div class="category">
-                <div class="color-box" style="background-color: green;"></div>
-                <span>1. Not Impacted</span>
+                <div class="color-box" style="background-color: red;"></div>
+                <span>1. Impact High</span>
             </div>
             <div class="category">
-                <div class="color-box" style="background-color: yellow;"></div>
-                <span>2. Impact Low</span>
+                <div class="color-box" style="background-color: green;"></div>
+                <span>2. Not Impacted</span>
             </div>
             <div class="category">
                 <div class="color-box" style="background-color: orange;"></div>
                 <span>3. Impact Mid</span>
             </div>
-            
             <div class="category">
-                <div class="color-box" style="background-color: red;"></div>
-                <span>4. Impact High</span>
+                <div class="color-box" style="background-color: yellow;"></div>
+                <span>4. Impact Low</span>
             </div>
 
             <p>The mapped data includes Aceh, Bengkulu, Jambi, Lampung, Riau, North Sumatra (Sumut), West Sumatra (Sumbar), and South Sumatra (Sumsel), each reflecting the current flood conditions in the respective regions.</p>
